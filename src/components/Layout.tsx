@@ -4,7 +4,7 @@ import { useSwipeNav } from '../hooks/useSwipeNav'
 import PlayerBar from './PlayerBar'
 import ResumePosition from './ResumePosition'
 import UserAvatar from './UserAvatar'
-import { IconHome, IconSearch, IconRadio, IconHeart, IconHistory, IconSettings, IconList } from './icons'
+import { IconHome, IconSearch, IconRadio, IconHeart, IconHistory, IconSettings, IconList, IconLibrary, IconUser } from './icons'
 
 export default function Layout() {
   const user = useApp((s) => s.user)
@@ -14,9 +14,9 @@ export default function Layout() {
   const nav = [
     { to: '/', label: 'Главная', icon: IconHome, end: true },
     { to: '/search', label: 'Поиск', icon: IconSearch },
-    { to: '/radio', label: 'Радио', icon: IconRadio },
-    { to: '/likes', label: 'Избранное', icon: IconHeart },
-    { to: '/history', label: 'История', icon: IconHistory },
+    { to: '/radio', label: 'Моя волна', icon: IconRadio, center: true },
+    { to: '/likes', label: 'Библиотека', icon: IconLibrary },
+    { to: '/settings', label: 'Профиль', icon: IconUser },
   ]
 
   return (
@@ -34,6 +34,10 @@ export default function Layout() {
                 <span>{label}</span>
               </NavLink>
             ))}
+            <NavLink to="/history" className={({ isActive }) => 'nav-link' + (isActive ? ' active' : '')}>
+              <IconHistory size={20} />
+              <span>История</span>
+            </NavLink>
           </nav>
           <div className="sidebar-section">
             <div className="sidebar-section-title">
@@ -67,9 +71,9 @@ export default function Layout() {
       </div>
       <PlayerBar />
       <nav className="mobile-nav" aria-label="Мобильная навигация">
-        {[...nav, { to: '/settings', label: 'Настройки', icon: IconSettings }].map(({ to, label, icon: Icon, end }) => (
-          <NavLink key={to} to={to} end={end} className={({ isActive }) => 'nav-link' + (isActive ? ' active' : '')}>
-            <Icon size={20} />
+        {nav.map(({ to, label, icon: Icon, end, center }) => (
+          <NavLink key={to} to={to} end={end} className={({ isActive }) => 'nav-link' + (isActive ? ' active' : '') + (center ? ' center' : '')}>
+            <Icon size={center ? 24 : 20} />
             <span>{label}</span>
           </NavLink>
         ))}

@@ -5,7 +5,7 @@ import type { Album, Artist, Playlist, SearchResult, Track, TrackShort } from '.
 import TrackList, { playTracks } from './TrackList'
 import { AlbumCard, ArtistCard, Grid, PlaylistCard } from './cards'
 import LoadingBlock from './LoadingBlock'
-import { IconPlay, IconSearch, IconX } from './icons'
+import { IconPlay, IconSearch, IconX, IconMic } from './icons'
 
 const SEARCH_HISTORY_KEY = 'muse.search.history'
 const MAX_HISTORY = 8
@@ -145,6 +145,11 @@ export default function SearchPage() {
           autoFocus
           aria-label="Поиск по музыке"
         />
+        {!query && (
+          <button className="icon-btn small" title="Голосовой поиск" aria-label="Голосовой поиск" disabled>
+            <IconMic size={18} />
+          </button>
+        )}
         {query && (
           <button className="icon-btn small" onClick={() => setQuery('')} title="Очистить" aria-label="Очистить поиск">
             <IconX size={16} />

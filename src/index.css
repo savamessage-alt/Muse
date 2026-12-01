@@ -19,35 +19,37 @@
   --radius: 10px;
 
   /* ---- Fill tokens (white rgba in dark, black rgba in light) ---- */
-  --fill-light: var(--fill-light);
-  --fill-hover: var(--fill-hover);
-  --fill-active: var(--fill-active);
-  --fill-strong: var(--fill-strong);
-  --fill-max: var(--fill-max);
-  --fill-02: var(--fill-02);
-  --fill-03: var(--fill-03);
-  --fill-04: var(--fill-04);
-  --fill-06: var(--fill-06);
-  --fill-07: var(--fill-07);
-  --fill-09: var(--fill-09);
-  --fill-10: var(--fill-10);
-  --fill-13: var(--fill-13);
-  --fill-14: var(--fill-14);
-  --fill-18: var(--fill-18);
-  --fill-20: var(--fill-20);
-  --fill-22: var(--fill-22);
-  --fill-25: var(--fill-25);
-  --fill-30: var(--fill-30);
-  --fill-35: var(--fill-35);
-  --fill-45: var(--fill-45);
-  --fill-50: var(--fill-50);
-  --fill-55: var(--fill-55);
-  --fill-60: var(--fill-60);
-  --fill-62: var(--fill-62);
-  --fill-65: var(--fill-65);
-  --fill-72: var(--fill-72);
-  --fill-85: var(--fill-85);
-  --fill-92: var(--fill-92);
+  --fill-light: rgba(255, 255, 255, .05);
+  --fill-hover: rgba(255, 255, 255, .08);
+  --fill-active: rgba(255, 255, 255, .12);
+  --fill-strong: rgba(255, 255, 255, .16);
+  --fill-max: rgba(255, 255, 255, .24);
+  --fill-02: rgba(255, 255, 255, .02);
+  --fill-03: rgba(255, 255, 255, .03);
+  --fill-035: rgba(255, 255, 255, .035);
+  --fill-04: rgba(255, 255, 255, .04);
+  --fill-06: rgba(255, 255, 255, .06);
+  --fill-07: rgba(255, 255, 255, .07);
+  --fill-09: rgba(255, 255, 255, .09);
+  --fill-10: rgba(255, 255, 255, .10);
+  --fill-11: rgba(255, 255, 255, .11);
+  --fill-13: rgba(255, 255, 255, .13);
+  --fill-14: rgba(255, 255, 255, .14);
+  --fill-18: rgba(255, 255, 255, .18);
+  --fill-20: rgba(255, 255, 255, .20);
+  --fill-22: rgba(255, 255, 255, .22);
+  --fill-25: rgba(255, 255, 255, .25);
+  --fill-30: rgba(255, 255, 255, .30);
+  --fill-35: rgba(255, 255, 255, .35);
+  --fill-45: rgba(255, 255, 255, .45);
+  --fill-50: rgba(255, 255, 255, .50);
+  --fill-55: rgba(255, 255, 255, .55);
+  --fill-60: rgba(255, 255, 255, .60);
+  --fill-62: rgba(255, 255, 255, .62);
+  --fill-65: rgba(255, 255, 255, .65);
+  --fill-72: rgba(255, 255, 255, .72);
+  --fill-85: rgba(255, 255, 255, .85);
+  --fill-92: rgba(255, 255, 255, .92);
   --scroll-thumb: #3a3a3a;
   --scroll-thumb-hover: #4a4a4a;
   --text-inverse: #000000;
@@ -1238,6 +1240,20 @@ button { font-family: inherit; }
   .mobile-nav .nav-link { color: var(--text-dim); font-size: 10.5px; letter-spacing: .2px; }
   .mobile-nav .nav-link span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
   .mobile-nav .nav-link.active { color: var(--accent); }
+.mobile-nav .nav-link.center {
+  margin-top: -14px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 50%;
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  padding: 0;
+  box-shadow: 0 4px 16px rgba(255,51,51,.35);
+}
+.mobile-nav .nav-link.center svg { width: 24px; height: 24px; }
+.mobile-nav .nav-link.center span { display: none; }
+.mobile-nav .nav-link.center.active { background: var(--accent); color: #fff; }
 
   /* : */
   .trackrow { grid-template-columns: 30px minmax(0, 1fr) 60px; gap: 8px; padding: 6px 8px; }
@@ -1259,7 +1275,7 @@ button { font-family: inherit; }
   /* В«РњРѕСЏ РІРѕР»РЅР°В» */
   .wave { min-height: calc(100vh - var(--player-h) - var(--nav-h) - 30px); padding: 14px 10px; border-radius: 20px; }
   .wave-main { padding: 20px 14px 20px; border-radius: 26px; }
-  .wave-disc { width: 158px; height: 158px; margin: 8px 0 4px; }
+  .wave-disc { width: 200px; height: 200px; margin: 8px 0 4px; }
   .wave-track-title { font-size: 17px; }
   .wave-progress { max-width: 300px; }
   .wave-controls { gap: 14px; }

@@ -9,7 +9,7 @@ import { useEffect } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 
 /** Корневые вкладки в порядке переключения свайпом */
-const TABS = ['/', '/search', '/radio', '/likes', '/history', '/settings'] as const
+const TABS = ['/', '/search', '/radio', '/likes', '/settings'] as const
 
 const EDGE_PX = 34 // зона старта у левого края («назад»)
 const MIN_DX = 70 // минимальная длина горизонтального свайпа

@@ -197,6 +197,14 @@ export default function HomePage() {
           <button className="wave-playbig" onClick={() => void onHeroPlay()} disabled={loadingWave}>
             {loadingWave ? <IconSpinner size={28} className="spin-icon" /> : playing ? <IconPause size={28} /> : <IconPlay size={28} />}
           </button>
+          <button
+            className="wave-ctl wave-shake"
+            onClick={() => { setChoice({ label: 'Моя волна' }); void playWave({ label: 'Моя волна' }) }}
+            disabled={loadingWave}
+            title="Встряхнуть — новый поток"
+          >
+            <IconShuffle size={22} />
+          </button>
           {cur?.source === 'radio' && (
             <button className="wave-ctl" onClick={() => void player.next()} title="Дальше">
               <IconNext size={26} />

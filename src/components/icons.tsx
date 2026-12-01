@@ -13,6 +13,7 @@ import {
   Settings,
   Library,
   ListMusic,
+  User,
   Volume2,
   Repeat,
   Shuffle,
@@ -23,7 +24,7 @@ import {
   ExternalLink,
   RefreshCw,
   MicVocal,
-  ThumbsDown,
+  Mic,  ThumbsDown,
   CircleAlert,
   Music,
   MoreVertical,
@@ -58,6 +59,8 @@ export const IconHome = (p: P) => <Home {...p} />
 export const IconRadio = (p: P) => <RadioTower {...p} />
 export const IconHistory = (p: P) => <History {...p} />
 export const IconSettings = (p: P) => <Settings {...p} />
+export const IconLibrary = (p: P) => <Library {...p} />
+export const IconUser = (p: P) => <User {...p} />
 /** «Похожие треки» — полка библиотеки */
 export const IconSimilar = (p: P) => <Library {...p} />
 export const IconQueue = (p: P) => <ListMusic {...p} />
@@ -71,6 +74,7 @@ export const IconDownload = (p: P) => <Download {...p} />
 export const IconExternal = (p: P) => <ExternalLink {...p} />
 export const IconRefresh = (p: P) => <RefreshCw {...p} />
 export const IconLyrics = (p: P) => <MicVocal {...p} />
+export const IconMic = (p: P) => <Mic {...p} />
 export const IconDislike = (p: P) => <ThumbsDown {...p} />
 /** Предупреждение/ошибка */
 export const IconError = (p: P) => <CircleAlert {...p} />
